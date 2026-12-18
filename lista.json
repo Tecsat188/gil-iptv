@@ -85,6 +85,14 @@
       "server": "http://veltempest.com",
       "username": "993899236",
       "password": "M630N9367Y"
+    },
+    "cIA94L86RMy0MAAIsF48Mq": {
+      "app": "gil-iptv",
+      "nome": "Dino tv",
+      "bloqueado": false,
+      "server": "http://veltempest.com",
+      "username": "279706037",
+      "password": "b144T5381M"
     }
   }
 }
