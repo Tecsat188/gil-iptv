@@ -23,6 +23,8 @@ button{background:#0B8431;color:#fff;font-weight:bold;cursor:pointer}
 .btn-save{background:#0B8431;margin-top:10px}
 .btn-secondary{background:#444}
 .btn-edit{background:#1765A0}
+.btn-principal{background:#FFC527;color:#000}
+.btn-principal-ativo{background:#0B8431;color:#fff}
 #reader{width:100%;max-width:400px;margin:10px auto;display:none;border:2px solid #0B8431;border-radius:10px}
 .config-box{background:#1A1A1A;border:1px solid #FFC527;padding:15px;border-radius:8px;margin-bottom:20px}
 .status-block{color:#E92B5D;font-weight:bold}
@@ -32,9 +34,11 @@ button{background:#0B8431;color:#fff;font-weight:bold;cursor:pointer}
 .tag-play{background:#173C60;color:#83C9FF}
 .tag-xtream{background:#174A2A;color:#75FF9B}
 .tag-m3u{background:#173C60;color:#83C9FF}
+.tag-principal{background:#FFC527;color:#000}
 .secao{background:#151515;border:1px solid #333;padding:14px;border-radius:8px;margin:15px 0}
 .conexao-card{border-color:#31543C}
 .conexao-card button{width:48%;display:inline-block}
+.conexao-card button.btn-principal{width:100%}
 .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:1000;justify-content:center;align-items:center;padding:12px}
 .modal-content{background:#111;padding:20px;border-radius:8px;width:100%;max-width:500px;max-height:90%;overflow-y:auto;border:1px solid #333}
 .pequeno{font-size:12px;color:#aaa}
@@ -72,6 +76,7 @@ button{background:#0B8431;color:#fff;font-weight:bold;cursor:pointer}
 <div class="secao">
 <h3>🔌 Conexões deste aparelho</h3>
 <p class="pequeno">Adicione quantas conexões quiser. Cada uma pode ser Xtream Codes ou M3U/M3U8.</p>
+<p class="pequeno">Escolha também qual conexão será a principal. Ela será ativada automaticamente pelo aplicativo durante a sincronização.</p>
 
 <label>Tipo de conexão</label>
 <select id="tipo-conexao" onchange="alterarCamposConexao()">
@@ -134,6 +139,7 @@ let dados=JSON.parse(localStorage.getItem("gil_dados")||'{"clientes":{}}');
 if(!dados.clientes)dados.clientes={};
 
 let conexoesTemporarias=[];
+let principalTemporaria="";
 let html5QrcodeScanner=null;
 let shaArquivo=null;
 let editandoId=null;
@@ -273,6 +279,13 @@ url:""
 return [];
 }
 
+function obterPrincipal(cliente,conexoes){
+if(!conexoes||!conexoes.length)return "";
+const salvo=cliente&&cliente.principal?String(cliente.principal):"";
+if(salvo&&conexoes.some(c=>c.id===salvo))return salvo;
+return conexoes[0].id;
+}
+
 function alterarCamposConexao(){
 const tipo=document.getElementById("tipo-conexao").value;
 document.getElementById("campos-xtream").style.display=tipo==="xtream"?"block":"none";
@@ -326,9 +339,18 @@ conexao.id=conexoesTemporarias[indice].id||conexao.id;
 conexoesTemporarias[indice]=conexao;
 }else{
 conexoesTemporarias.push(conexao);
+if(!principalTemporaria){
+principalTemporaria=conexao.id;
+}
 }
 
 limparCamposConexao();
+renderizarConexoesFormulario();
+}
+
+function definirPrincipalFormulario(i){
+if(!conexoesTemporarias[i])return;
+principalTemporaria=conexoesTemporarias[i].id;
 renderizarConexoesFormulario();
 }
 
@@ -344,12 +366,15 @@ return;
 conexoesTemporarias.forEach((c,i)=>{
 const tipo=c.tipo==="m3u"?"M3U / M3U8":"XTREAM CODES";
 const detalhe=c.tipo==="m3u"?c.url:(c.server+" • "+c.username);
+const principal=c.id===principalTemporaria;
 
 div.innerHTML+=`
 <div class="conexao-card">
 <strong>${escaparHTML(c.nome)}</strong><br>
 <span class="app-tag ${c.tipo==="m3u"?"tag-m3u":"tag-xtream"}">${tipo}</span>
+${principal?'<span class="app-tag tag-principal">★ PRINCIPAL</span>':''}
 <div class="pequeno">${escaparHTML(detalhe)}</div>
+<button class="${principal?'btn-principal-ativo':'btn-principal'}" onclick="definirPrincipalFormulario(${i})">${principal?'✓ Conexão principal':'★ Marcar como principal'}</button>
 <button class="btn-edit" onclick="editarConexao(${i})">Editar</button>
 <button class="btn-danger" onclick="removerConexaoFormulario(${i})">Remover</button>
 </div>`;
@@ -372,7 +397,13 @@ window.scrollTo({top:document.getElementById("form-title").offsetTop,behavior:"s
 
 function removerConexaoFormulario(i){
 if(!confirm("Remover esta conexão do cadastro?"))return;
+const removida=conexoesTemporarias[i];
 conexoesTemporarias.splice(i,1);
+
+if(removida&&removida.id===principalTemporaria){
+principalTemporaria=conexoesTemporarias.length?conexoesTemporarias[0].id:"";
+}
+
 renderizarConexoesFormulario();
 }
 
@@ -453,12 +484,15 @@ div.innerHTML="";
 for(const [id,cliente] of Object.entries(dados.clientes)){
 const app=normalizarApp(cliente.app);
 const conexoes=obterConexoes(cliente);
+const principalId=obterPrincipal(cliente,conexoes);
+const principal=conexoes.find(c=>c.id===principalId);
 const status=cliente.bloqueado
 ?'<span class="status-block">🔴 BLOQUEADO</span>'
 :'<span class="status-ok">🟢 LIBERADO</span>';
 
 const idCurto=id.substring(0,8)+"..."+id.substring(Math.max(0,id.length-4));
 const nome=cliente.nome?'<strong>'+escaparHTML(cliente.nome)+'</strong><br>':"";
+const nomePrincipal=principal?escaparHTML(principal.nome):"Não definida";
 
 div.innerHTML+=`
 <div class="cliente-card" onclick="abrirMenu('${encodeURIComponent(id)}')">
@@ -466,6 +500,7 @@ ${nome}
 <span class="app-tag ${classeApp(app)}">${nomeApp(app)}</span><br>
 ID: ${escaparHTML(idCurto)}<br>
 Conexões cadastradas: <strong>${conexoes.length}</strong><br>
+Principal: <strong>${nomePrincipal}</strong><br>
 Status: ${status}<br>
 <span class="pequeno">Toque para gerenciar o aparelho e suas conexões.</span>
 </div>`;
@@ -483,10 +518,13 @@ if(!cliente)return;
 
 const nome=cliente.nome||id.substring(0,8)+"...";
 const conexoes=obterConexoes(cliente);
+const principalId=obterPrincipal(cliente,conexoes);
+const principal=conexoes.find(c=>c.id===principalId);
 
 let opcoes=`Gerenciar: ${nome}\n\n`;
 opcoes+=`Aplicativo: ${nomeApp(cliente.app)}\n`;
-opcoes+=`Conexões cadastradas: ${conexoes.length}\n\n`;
+opcoes+=`Conexões cadastradas: ${conexoes.length}\n`;
+opcoes+=`Principal: ${principal?principal.nome:"Não definida"}\n\n`;
 opcoes+=`1 - ${cliente.bloqueado?"Desbloquear":"Bloquear"} aparelho\n`;
 opcoes+="2 - Editar aparelho e conexões\n";
 opcoes+="3 - Remover aparelho\n";
@@ -526,6 +564,8 @@ document.getElementById("nome").value=cliente.nome||"";
 document.getElementById("bloqueado").checked=!!cliente.bloqueado;
 
 conexoesTemporarias=obterConexoes(cliente);
+principalTemporaria=obterPrincipal(cliente,conexoesTemporarias);
+
 renderizarConexoesFormulario();
 limparCamposConexao();
 
@@ -545,6 +585,7 @@ document.getElementById("id").value="";
 document.getElementById("bloqueado").checked=false;
 
 conexoesTemporarias=[];
+principalTemporaria="";
 renderizarConexoesFormulario();
 limparCamposConexao();
 
@@ -561,14 +602,16 @@ if(!conexoesTemporarias.length){
 return alert("Adicione pelo menos uma conexão antes de salvar.");
 }
 
+if(!principalTemporaria||!conexoesTemporarias.some(c=>c.id===principalTemporaria)){
+principalTemporaria=conexoesTemporarias[0].id;
+}
+
 const app=normalizarApp(document.getElementById("app").value);
 const nome=document.getElementById("nome").value.trim();
 const bloqueado=document.getElementById("bloqueado").checked;
 
 const conexoes=conexoesTemporarias.map(c=>({...c}));
 
-// Mantém os campos antigos para compatibilidade.
-// Se existir Xtream, a primeira conexão Xtream ocupa os campos legados.
 const primeiraXtream=conexoes.find(c=>c.tipo==="xtream");
 
 const cliente={
@@ -576,6 +619,7 @@ app:app,
 nome:nome,
 bloqueado:bloqueado,
 conexoes:conexoes,
+principal:principalTemporaria,
 server:primeiraXtream?primeiraXtream.server:"",
 username:primeiraXtream?primeiraXtream.username:"",
 password:primeiraXtream?primeiraXtream.password:""
@@ -587,7 +631,7 @@ renderizar();
 
 limparFormulario();
 
-await publicarAutomatico("Aparelho e conexões publicados no GitHub!");
+await publicarAutomatico("Aparelho, conexões e conexão principal publicados no GitHub!");
 }
 
 async function publicarAutomatico(msgSucesso){
@@ -615,7 +659,6 @@ status.style.color="#FFC527";
 const url=`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${GITHUB_FILE}`;
 
 try{
-// Busca o SHA mais recente para evitar erro de atualização.
 const getResponse=await fetch(url,{
 headers:{
 "Authorization":"Bearer "+token,
