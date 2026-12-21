@@ -2,950 +2,784 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel GIL IPTV / GIL PLAY</title>
-    <script src="https://unpkg.com/html5-qrcode"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel GIL IPTV / GIL PLAY</title>
+<script src="https://unpkg.com/html5-qrcode"></script>
 
-    <style>
-        body {
-            font-family: sans-serif;
-            background: #08070A;
-            color: #fff;
-            padding: 20px;
-            padding-bottom: 50px;
-        }
-
-        input, button, select {
-            width: 100%;
-            padding: 12px;
-            margin: 6px 0;
-            border-radius: 5px;
-            border: none;
-            font-size: 14px;
-            box-sizing: border-box;
-        }
-
-        input, select {
-            background: #222;
-            color: #fff;
-        }
-
-        input:read-only {
-            background: #333;
-            color: #888;
-        }
-
-        button {
-            background: #0B8431;
-            color: #fff;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .cliente-card {
-            background: #111;
-            border: 1px solid #333;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            cursor: pointer;
-            transition: 0.2s;
-            overflow-wrap: anywhere;
-        }
-
-        .cliente-card:active {
-            background: #222;
-        }
-
-        .btn-danger { background: #E92B5D; }
-        .btn-warning { background: #FFC527; color: #000; }
-        .btn-scan {
-            background: #FFC527;
-            color: #000;
-            margin-bottom: 10px;
-        }
-        .btn-save {
-            background: #0B8431;
-            margin-top: 10px;
-        }
-
-        #reader {
-            width: 100%;
-            max-width: 400px;
-            margin: 10px auto;
-            display: none;
-            border: 2px solid #0B8431;
-            border-radius: 10px;
-        }
-
-        .config-box {
-            background: #1A1A1A;
-            border: 1px solid #FFC527;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-
-        .status-block {
-            color: #E92B5D;
-            font-weight: bold;
-        }
-
-        .status-ok {
-            color: #0B8431;
-            font-weight: bold;
-        }
-
-        .app-tag {
-            display: inline-block;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 11px;
-            font-weight: bold;
-            margin: 5px 0;
-        }
-
-        .tag-iptv {
-            background: #174A2A;
-            color: #75FF9B;
-        }
-
-        .tag-play {
-            background: #173C60;
-            color: #83C9FF;
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.8);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .modal-content {
-            background: #111;
-            padding: 20px;
-            border-radius: 8px;
-            width: 90%;
-            max-height: 80%;
-            overflow-y: auto;
-            border: 1px solid #333;
-        }
-    </style>
+<style>
+*{box-sizing:border-box}
+body{font-family:sans-serif;background:#08070A;color:#fff;padding:20px;padding-bottom:50px}
+input,button,select{width:100%;padding:12px;margin:6px 0;border-radius:5px;border:none;font-size:14px}
+input,select{background:#222;color:#fff}
+input:read-only{background:#333;color:#888}
+button{background:#0B8431;color:#fff;font-weight:bold;cursor:pointer}
+.cliente-card,.conexao-card{background:#111;border:1px solid #333;padding:15px;border-radius:8px;margin-bottom:10px;overflow-wrap:anywhere}
+.cliente-card{cursor:pointer}
+.cliente-card:active{background:#222}
+.btn-danger{background:#E92B5D}
+.btn-warning{background:#FFC527;color:#000}
+.btn-scan{background:#FFC527;color:#000;margin-bottom:10px}
+.btn-save{background:#0B8431;margin-top:10px}
+.btn-secondary{background:#444}
+.btn-edit{background:#1765A0}
+#reader{width:100%;max-width:400px;margin:10px auto;display:none;border:2px solid #0B8431;border-radius:10px}
+.config-box{background:#1A1A1A;border:1px solid #FFC527;padding:15px;border-radius:8px;margin-bottom:20px}
+.status-block{color:#E92B5D;font-weight:bold}
+.status-ok{color:#0B8431;font-weight:bold}
+.app-tag{display:inline-block;padding:4px 8px;border-radius:4px;font-size:11px;font-weight:bold;margin:5px 0}
+.tag-iptv{background:#174A2A;color:#75FF9B}
+.tag-play{background:#173C60;color:#83C9FF}
+.tag-xtream{background:#174A2A;color:#75FF9B}
+.tag-m3u{background:#173C60;color:#83C9FF}
+.secao{background:#151515;border:1px solid #333;padding:14px;border-radius:8px;margin:15px 0}
+.conexao-card{border-color:#31543C}
+.conexao-card button{width:48%;display:inline-block}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:1000;justify-content:center;align-items:center;padding:12px}
+.modal-content{background:#111;padding:20px;border-radius:8px;width:100%;max-width:500px;max-height:90%;overflow-y:auto;border:1px solid #333}
+.pequeno{font-size:12px;color:#aaa}
+.linha{border-top:1px solid #333;margin:15px 0}
+</style>
 </head>
 
 <body>
 
-    <h2>Painel GIL IPTV / GIL PLAY</h2>
+<h2>Painel GIL IPTV / GIL PLAY</h2>
 
-    <div class="config-box" id="config-box">
-        <h3>⚙️ Configuração Inicial (Token GitHub)</h3>
-        <p style="font-size: 12px; color: #aaa;">
-            Cole seu Token do GitHub para habilitar o salvamento automático.
-        </p>
+<div class="config-box" id="config-box">
+<h3>⚙️ Configuração Inicial (Token GitHub)</h3>
+<p class="pequeno">Cole seu Token do GitHub para habilitar a leitura e publicação automática.</p>
+<input type="password" id="token" placeholder="Cole seu Token do GitHub aqui">
+<button onclick="salvarToken()">Salvar Token</button>
+</div>
 
-        <input type="password" id="token"
-            placeholder="Cole seu Token do GitHub aqui">
+<div class="cliente-card" style="cursor:default">
 
-        <button onclick="salvarToken()">Salvar Token</button>
-    </div>
+<h3 id="form-title">Adicionar Novo Cliente</h3>
 
-    <div class="cliente-card" id="form-card"
-         style="cursor: default;">
+<button onclick="abrirScanner()" class="btn-scan">📷 Escanear QR Code do App</button>
+<div id="reader"></div>
 
-        <h3 id="form-title">Adicionar Novo Cliente</h3>
+<label>Aplicativo</label>
+<select id="app">
+<option value="gil-iptv">GIL IPTV</option>
+<option value="gil-play">GIL PLAY</option>
+</select>
 
-        <button onclick="abrirScanner()" class="btn-scan">
-            📷 Escanear QR Code do App
-        </button>
+<input type="text" id="nome" placeholder="Nome do Cliente">
+<input type="text" id="id" placeholder="ID do Aparelho" readonly>
 
-        <div id="reader"></div>
+<div class="secao">
+<h3>🔌 Conexões deste aparelho</h3>
+<p class="pequeno">Adicione quantas conexões quiser. Cada uma pode ser Xtream Codes ou M3U/M3U8.</p>
 
-        <label>Aplicativo</label>
+<label>Tipo de conexão</label>
+<select id="tipo-conexao" onchange="alterarCamposConexao()">
+<option value="xtream">Xtream Codes</option>
+<option value="m3u">M3U / M3U8</option>
+</select>
 
-        <select id="app">
-            <option value="gil-iptv">GIL IPTV</option>
-            <option value="gil-play">GIL PLAY</option>
-        </select>
+<label>Nome da conexão</label>
+<input type="text" id="nome-conexao" placeholder="Ex: Servidor principal">
 
-        <input type="text" id="nome"
-            placeholder="Nome do Cliente (Ex: João Silva)">
+<div id="campos-xtream">
+<input type="text" id="server" placeholder="Servidor (Ex: http://servidor.com:8080)">
+<input type="text" id="user" placeholder="Usuário">
+<input type="text" id="pass" placeholder="Senha">
+</div>
 
-        <input type="text" id="id"
-            placeholder="ID do Aparelho" readonly>
+<div id="campos-m3u" style="display:none">
+<input type="text" id="url-m3u" placeholder="URL completa da playlist M3U/M3U8">
+</div>
 
-        <input type="text" id="server"
-            placeholder="Servidor (Ex: http://servidor.com:8080)">
+<button onclick="adicionarConexao()" class="btn-save" id="btn-adicionar-conexao">＋ Adicionar conexão</button>
 
-        <input type="text" id="user"
-            placeholder="Usuário">
+<div id="lista-conexoes-form"></div>
+</div>
 
-        <input type="text" id="pass"
-            placeholder="Senha">
+<label style="display:block;margin-top:10px">
+<input type="checkbox" id="bloqueado" style="width:auto;margin-right:10px">
+Bloquear este cliente?
+</label>
 
-        <label style="display:block; margin-top:10px;">
-            <input type="checkbox" id="bloqueado"
-                style="width:auto; margin-right:10px;">
-            Bloquear este cliente?
-        </label>
+<button onclick="salvar()" class="btn-save" id="btn-save-form">Salvar e Publicar no GitHub 🚀</button>
+<button onclick="limparFormulario()" class="btn-secondary" style="display:none" id="btn-cancel-edit">Cancelar Edição</button>
 
-        <button onclick="salvar()" class="btn-save"
-            id="btn-save-form">
-            Salvar e Publicar no GitHub 🚀
-        </button>
+<p id="status-msg" style="text-align:center;margin-top:10px;font-weight:bold"></p>
+</div>
 
-        <button onclick="limparFormulario()"
-            style="background:#444; display:none;"
-            id="btn-cancel-edit">
-            Cancelar Edição
-        </button>
+<button onclick="verLoginsRecentes()" class="btn-warning" style="margin-bottom:20px">📋 Ver Últimos Logins (Automático)</button>
 
-        <p id="status-msg"
-            style="text-align:center; margin-top:10px; font-weight:bold;">
-        </p>
-    </div>
+<h3>Clientes Cadastrados</h3>
+<p class="pequeno">Toque em um cliente para editar, bloquear ou remover.</p>
+<div id="listaClientes"></div>
 
-    <button onclick="verLoginsRecentes()"
-        style="background:#FFC527; color:#000; margin-bottom:20px;">
-        📋 Ver Últimos Logins (Automático)
-    </button>
+<button onclick="baixarJSON()" class="btn-secondary" style="margin-top:20px">Baixar arquivo JSON (Backup Manual)</button>
 
-    <h3>Clientes Cadastrados</h3>
-
-    <p style="font-size:12px; color:#aaa;">
-        Toque em um cliente para editar, bloquear ou remover.
-    </p>
-
-    <div id="listaClientes"></div>
-
-    <button onclick="baixarJSON()"
-        style="background:#333; color:#fff; margin-top:20px;">
-        Baixar arquivo JSON (Backup Manual)
-    </button>
-
-    <!-- MODAL DE LOGINS -->
-
-    <div id="modal-logins" class="modal">
-        <div class="modal-content">
-
-            <h3 style="margin-top:0;">Últimos Logins</h3>
-
-            <div id="lista-logins"></div>
-
-            <button
-                onclick="document.getElementById('modal-logins').style.display='none'"
-                style="background:#333; margin-top:15px;">
-                Fechar
-            </button>
-
-        </div>
-    </div>
+<div id="modal-logins" class="modal">
+<div class="modal-content">
+<h3>Últimos Logins</h3>
+<div id="lista-logins"></div>
+<button onclick="fecharModalLogins()" class="btn-secondary">Fechar</button>
+</div>
+</div>
 
 <script>
-    const GITHUB_USER = "Tecsat188";
-    const GITHUB_REPO = "gil-iptv";
-    const GITHUB_FILE = "lista.json";
-    const GITHUB_LOG_FILE = "logins_recentes.json";
-
-    let dados = JSON.parse(localStorage.getItem('gil_dados'))
-        || { clientes: {} };
-
-    if (!dados.clientes) {
-        dados.clientes = {};
-    }
-
-    let html5QrcodeScanner = null;
-
-    // ==========================================
-    // IDENTIFICAÇÃO DOS APLICATIVOS
-    // ==========================================
-
-    function nomeApp(app) {
-        return app === "gil-play" ? "GIL PLAY" : "GIL IPTV";
-    }
-
-    function classeApp(app) {
-        return app === "gil-play" ? "tag-play" : "tag-iptv";
-    }
-
-    function normalizarApp(app) {
-        return app === "gil-play" ? "gil-play" : "gil-iptv";
-    }
-
-    function escaparHTML(valor) {
-        return String(valor == null ? "" : valor)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;")
-            .replace(/'/g, "&#039;");
-    }
-
-    // ==========================================
-    // TOKEN GITHUB
-    // ==========================================
-
-    function carregarToken() {
-        const token = localStorage.getItem('github_token');
-
-        if (token) {
-            document.getElementById('config-box').style.display = 'none';
-        }
-    }
-
-    function salvarToken() {
-        const token = document.getElementById('token').value.trim();
-
-        if (token) {
-            localStorage.setItem('github_token', token);
-
-            document.getElementById('config-box').style.display = 'none';
-
-            alert('Token salvo com sucesso!');
-        } else {
-            alert('Por favor, cole um token válido.');
-        }
-    }
-
-    // ==========================================
-    // LEITOR QR CODE
-    // ==========================================
-
-    function abrirScanner() {
-        const reader = document.getElementById('reader');
-
-        if (reader.style.display === 'block') {
-            fecharScanner();
-            return;
-        }
-
-        reader.style.display = 'block';
-
-        html5QrcodeScanner = new Html5Qrcode("reader");
-
-        html5QrcodeScanner.start(
-            { facingMode: "environment" },
-            {
-                fps: 10,
-                qrbox: { width: 250, height: 250 }
-            },
-
-            (decodedText) => {
-                processarQRCode(decodedText);
-            },
-
-            (errorMessage) => {}
-        ).catch((err) => {
-            alert("Erro ao abrir câmera: " + err);
-            fecharScanner();
-        });
-    }
-
-    function processarQRCode(conteudo) {
-        let idLido = conteudo.trim();
-        let appLido = "gil-iptv";
-
-        try {
-            const url = new URL(conteudo);
-
-            const idUrl = url.searchParams.get("id");
-            const appUrl = url.searchParams.get("app");
-
-            if (idUrl) {
-                idLido = idUrl;
-            }
-
-            if (appUrl) {
-                appLido = normalizarApp(appUrl);
-            }
-
-        } catch (e) {
-            // Se não for URL, considera o conteúdo como ID.
-        }
-
-        if (!idLido) {
-            alert("Não foi possível identificar o ID do aparelho.");
-            return;
-        }
-
-        document.getElementById('id').value = idLido;
-        document.getElementById('app').value = appLido;
-
-        fecharScanner();
-
-        alert(
-            "QR Code identificado!\n\n" +
-            "Aplicativo: " + nomeApp(appLido) +
-            "\nID: " + idLido
-        );
-    }
-
-    function fecharScanner() {
-        if (html5QrcodeScanner) {
-            html5QrcodeScanner.stop()
-                .then(() => {
-                    html5QrcodeScanner.clear();
-                    document.getElementById('reader').style.display = 'none';
-                    html5QrcodeScanner = null;
-                })
-                .catch(err => {
-                    console.log(err);
-                    document.getElementById('reader').style.display = 'none';
-                    html5QrcodeScanner = null;
-                });
-        } else {
-            document.getElementById('reader').style.display = 'none';
-        }
-    }
-
-    // ==========================================
-    // RECEBER QR CODE DIRETAMENTE PELA URL
-    // ==========================================
-
-    function checarLinkDireto() {
-        const urlParams = new URLSearchParams(window.location.search);
-
-        const idDaUrl = urlParams.get('id');
-        const appDaUrl = urlParams.get('app');
-
-        if (idDaUrl) {
-            document.getElementById('id').value = idDaUrl;
-
-            document.getElementById('app').value =
-                normalizarApp(appDaUrl);
-        }
-
-        if (idDaUrl || appDaUrl) {
-            window.history.replaceState(
-                {},
-                document.title,
-                window.location.pathname
-            );
-        }
-    }
-
-    // ==========================================
-    // MOSTRAR CLIENTES
-    // ==========================================
-
-    function renderizar() {
-        const div = document.getElementById('listaClientes');
-
-        div.innerHTML = '';
-
-        for (const [id, cliente] of Object.entries(dados.clientes)) {
-
-            const app = normalizarApp(cliente.app);
-
-            const statusHtml = cliente.bloqueado
-                ? '<span class="status-block">🔴 BLOQUEADO</span>'
-                : '<span class="status-ok">🟢 LIBERADO</span>';
-
-            const idCurto =
-                id.substring(0, 8) + '...' +
-                id.substring(Math.max(0, id.length - 4));
-
-            const nomeCliente = cliente.nome
-                ? '<strong>' + escaparHTML(cliente.nome) + '</strong><br>'
-                : '';
-
-            const idSeguro = encodeURIComponent(id);
-
-            div.innerHTML += `
-                <div class="cliente-card"
-                     onclick="abrirMenu('${idSeguro}')">
-
-                    ${nomeCliente}
-
-                    <span class="app-tag ${classeApp(app)}">
-                        ${nomeApp(app)}
-                    </span>
-                    <br>
-
-                    ID: ${escaparHTML(idCurto)}<br>
-
-                    Servidor: ${escaparHTML(cliente.server || '')}<br>
-
-                    User: ${escaparHTML(cliente.username || '')}<br>
-
-                    Status: ${statusHtml}<br>
-
-                    <span style="font-size:10px; color:#888;">
-                        (Toque para editar/bloquear)
-                    </span>
-
-                </div>
-            `;
-        }
-
-        if (Object.keys(dados.clientes).length === 0) {
-            div.innerHTML =
-                '<p style="color:#888;">Nenhum cliente cadastrado.</p>';
-        }
-    }
-
-    // ==========================================
-    // MENU DE GERENCIAMENTO
-    // ==========================================
-
-    function abrirMenu(idCodificado) {
-        const id = decodeURIComponent(idCodificado);
-
-        const cliente = dados.clientes[id];
-
-        if (!cliente) return;
-
-        const nomeExibicao = cliente.nome
-            ? cliente.nome
-            : id.substring(0, 8) + '...';
-
-        let opcoes = `Gerenciar: ${nomeExibicao}\n\n`;
-
-        opcoes +=
-            `Aplicativo: ${nomeApp(normalizarApp(cliente.app))}\n\n`;
-
-        opcoes +=
-            `1 - ${cliente.bloqueado ? 'Desbloquear Acesso' : 'Bloquear Acesso'}\n`;
-
-        opcoes += `2 - Editar Lista (Servidor/User/Senha)\n`;
-        opcoes += `3 - Remover Cliente\n`;
-        opcoes += `4 - Editar Nome do Cliente\n\n`;
-
-        opcoes += `Digite o número da opção desejada:`;
-
-        const escolha = prompt(opcoes);
-
-        if (escolha === '1') {
-
-            dados.clientes[id].bloqueado =
-                !dados.clientes[id].bloqueado;
-
-            publicarAutomatico("Status alterado!");
-
-        } else if (escolha === '2') {
-
-            document.getElementById('id').readOnly = true;
-
-            document.getElementById('app').value =
-                normalizarApp(cliente.app);
-
-            document.getElementById('nome').value =
-                cliente.nome || '';
-
-            document.getElementById('id').value = id;
-
-            document.getElementById('server').value =
-                cliente.server || '';
-
-            document.getElementById('user').value =
-                cliente.username || '';
-
-            document.getElementById('pass').value =
-                cliente.password || '';
-
-            document.getElementById('bloqueado').checked =
-                !!cliente.bloqueado;
-
-            document.getElementById('form-title').innerText =
-                "Editando: " + nomeExibicao;
-
-            document.getElementById('btn-save-form').innerText =
-                "Salvar Alterações 🚀";
-
-            document.getElementById('btn-cancel-edit').style.display =
-                "block";
-
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-
-        } else if (escolha === '3') {
-
-            if (confirm(
-                'Tem certeza que deseja REMOVER o cliente ' +
-                nomeExibicao + '?'
-            )) {
-                delete dados.clientes[id];
-                publicarAutomatico("Cliente removido!");
-            }
-
-        } else if (escolha === '4') {
-
-            const novoNome = prompt(
-                "Digite o novo nome para " + nomeExibicao + ":",
-                cliente.nome || ""
-            );
-
-            if (novoNome !== null) {
-                dados.clientes[id].nome = novoNome.trim();
-                publicarAutomatico("Nome atualizado!");
-            }
-        }
-    }
-
-    // ==========================================
-    // LIMPAR FORMULÁRIO
-    // ==========================================
-
-    function limparFormulario() {
-        document.getElementById('id').readOnly = false;
-
-        document.getElementById('app').value = 'gil-iptv';
-        document.getElementById('nome').value = '';
-        document.getElementById('id').value = '';
-        document.getElementById('server').value = '';
-        document.getElementById('user').value = '';
-        document.getElementById('pass').value = '';
-
-        document.getElementById('bloqueado').checked = false;
-
-        document.getElementById('form-title').innerText =
-            "Adicionar Novo Cliente";
-
-        document.getElementById('btn-save-form').innerText =
-            "Salvar e Publicar no GitHub 🚀";
-
-        document.getElementById('btn-cancel-edit').style.display =
-            "none";
-    }
-
-    // ==========================================
-    // SALVAR CLIENTE
-    // ==========================================
-
-    async function salvar() {
-        const id = document.getElementById('id').value.trim();
-
-        if (!id) {
-            alert('Leia o QR Code ou informe o ID!');
-            return;
-        }
-
-        const app = normalizarApp(
-            document.getElementById('app').value
-        );
-
-        dados.clientes[id] = {
-            app: app,
-            nome: document.getElementById('nome').value.trim(),
-            bloqueado: document.getElementById('bloqueado').checked,
-            server: document.getElementById('server').value.trim(),
-            username: document.getElementById('user').value.trim(),
-            password: document.getElementById('pass').value.trim()
-        };
-
-        limparFormulario();
-
-        publicarAutomatico(
-            "Cliente salvo e publicado no GitHub!"
-        );
-    }
-
-    // ==========================================
-    // PUBLICAR NO GITHUB
-    // ==========================================
-
-    async function publicarAutomatico(msgSucesso) {
-        localStorage.setItem(
-            'gil_dados',
-            JSON.stringify(dados)
-        );
-
-        renderizar();
-
-        const token = localStorage.getItem('github_token');
-
-        const statusMsg = document.getElementById('status-msg');
-
-        if (!token) {
-            document.getElementById('config-box').style.display = 'block';
-
-            statusMsg.innerText = "❌ Token não configurado!";
-            statusMsg.style.color = "#E92B5D";
-
-            alert('Configure o Token do GitHub primeiro!');
-            return;
-        }
-
-        statusMsg.innerText = "⏳ Publicando no GitHub...";
-        statusMsg.style.color = "#FFC527";
-
-        const conteudoBase64 = btoa(
-            unescape(
-                encodeURIComponent(
-                    JSON.stringify(dados, null, 2)
-                )
-            )
-        );
-
-        const url =
-            `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${GITHUB_FILE}`;
-
-        try {
-            let sha = null;
-
-            const getResponse = await fetch(url, {
-                headers: {
-                    "Authorization": `token ${token}`
-                }
-            });
-
-            if (getResponse.ok) {
-                const fileData = await getResponse.json();
-                sha = fileData.sha;
-            }
-
-            const corpo = {
-                message: "Atualizar lista via Painel Web",
-                content: conteudoBase64
-            };
-
-            if (sha) {
-                corpo.sha = sha;
-            }
-
-            const putResponse = await fetch(url, {
-                method: 'PUT',
-                headers: {
-                    "Authorization": `token ${token}`,
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(corpo)
-            });
-
-            if (putResponse.ok) {
-                statusMsg.innerText = "✅ " + msgSucesso;
-                statusMsg.style.color = "#0B8431";
-
-                setTimeout(() => {
-                    statusMsg.innerText = "";
-                }, 4000);
-
-            } else {
-                const errorData = await putResponse.json();
-
-                statusMsg.innerText =
-                    "❌ Erro no GitHub: " + errorData.message;
-
-                statusMsg.style.color = "#E92B5D";
-            }
-
-        } catch (e) {
-            statusMsg.innerText = "❌ Erro de conexão.";
-            statusMsg.style.color = "#E92B5D";
-
-            console.log(e);
-        }
-    }
-
-    // ==========================================
-    // ÚLTIMOS LOGINS
-    // ==========================================
-
-    async function verLoginsRecentes() {
-        const token = localStorage.getItem('github_token');
-
-        if (!token) {
-            return alert("Configure o token primeiro!");
-        }
-
-        const url =
-            `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${GITHUB_LOG_FILE}`;
-
-        try {
-            const response = await fetch(url, {
-                headers: {
-                    "Authorization": `token ${token}`
-                }
-            });
-
-            const modal = document.getElementById('modal-logins');
-            const lista = document.getElementById('lista-logins');
-
-            if (!response.ok) {
-                lista.innerHTML =
-                    "<p>Nenhum login recente registrado ainda.</p>";
-
-                modal.style.display = 'flex';
-                return;
-            }
-
-            const fileData = await response.json();
-
-            const conteudoBase64 =
-                fileData.content.replace(/\s/g, "");
-
-            const jsonStr = decodeURIComponent(
-                escape(atob(conteudoBase64))
-            );
-
-            const logins = JSON.parse(jsonStr);
-
-            lista.innerHTML = "";
-
-            const entries = Object.entries(logins).reverse();
-
-            if (entries.length === 0) {
-                lista.innerHTML =
-                    "<p>Nenhum login registrado ainda.</p>";
-
-            } else {
-                for (const [id, info] of entries) {
-
-                    const clienteCadastrado = dados.clientes[id];
-
-                    const jaCadastrado = clienteCadastrado
-                        ? "(JÁ CADASTRADO)"
-                        : "";
-
-                    const app = normalizarApp(
-                        info.app ||
-                        (clienteCadastrado ? clienteCadastrado.app : "gil-iptv")
-                    );
-
-                    const idSeguro = encodeURIComponent(id);
-                    const serverSeguro = encodeURIComponent(info.server || "");
-                    const userSeguro = encodeURIComponent(info.username || "");
-                    const passSeguro = encodeURIComponent(info.password || "");
-
-                    lista.innerHTML += `
-                        <div class="cliente-card"
-                             style="cursor:default;">
-
-                            <strong>
-                                ID: ${escaparHTML(id)}
-                                ${jaCadastrado}
-                            </strong>
-                            <br>
-
-                            <span class="app-tag ${classeApp(app)}">
-                                ${nomeApp(app)}
-                            </span>
-                            <br>
-
-                            Servidor: ${escaparHTML(info.server || '')}<br>
-
-                            Usuário: ${escaparHTML(info.username || '')}<br>
-
-                            <span style="color:#0B8431;">
-                                Data: ${escaparHTML(info.data || '')}
-                            </span>
-
-                            <button
-                                onclick="puxarParaEdicao(
-                                    '${idSeguro}',
-                                    '${serverSeguro}',
-                                    '${userSeguro}',
-                                    '${passSeguro}',
-                                    '${app}'
-                                )"
-                                style="background:#FFC527; color:#000; padding:5px; margin-top:5px;">
-                                Cadastrar/Atualizar este Cliente
-                            </button>
-
-                        </div>
-                    `;
-                }
-            }
-
-            modal.style.display = 'flex';
-
-        } catch (e) {
-            alert("Erro ao ler logins: " + e.message);
-        }
-    }
-
-    // ==========================================
-    // CARREGAR LOGIN PARA CADASTRO
-    // ==========================================
-
-    function puxarParaEdicao(
-        id,
-        server,
-        user,
-        pass,
-        app
-    ) {
-        id = decodeURIComponent(id);
-        server = decodeURIComponent(server);
-        user = decodeURIComponent(user);
-        pass = decodeURIComponent(pass);
-
-        document.getElementById('id').readOnly = true;
-
-        document.getElementById('id').value = id;
-        document.getElementById('app').value =
-            normalizarApp(app);
-
-        document.getElementById('server').value = server;
-        document.getElementById('user').value = user;
-        document.getElementById('pass').value = pass;
-
-        document.getElementById('form-title').innerText =
-            "Cadastrando Login de: " + id.substring(0, 8) + "...";
-
-        document.getElementById('btn-save-form').innerText =
-            "Salvar e Publicar no GitHub 🚀";
-
-        document.getElementById('btn-cancel-edit').style.display =
-            "block";
-
-        document.getElementById('modal-logins').style.display =
-            'none';
-
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-
-        alert(
-            "Dados carregados!\n\n" +
-            "Aplicativo: " + nomeApp(normalizarApp(app)) +
-            "\nConfira os dados e preencha o nome do cliente."
-        );
-    }
-
-    // ==========================================
-    // BACKUP JSON
-    // ==========================================
-
-    function baixarJSON() {
-        const dataStr =
-            "data:text/json;charset=utf-8," +
-            encodeURIComponent(
-                JSON.stringify(dados, null, 2)
-            );
-
-        const downloadAnchorNode =
-            document.createElement('a');
-
-        downloadAnchorNode.setAttribute("href", dataStr);
-        downloadAnchorNode.setAttribute("download", "lista.json");
-
-        document.body.appendChild(downloadAnchorNode);
-
-        downloadAnchorNode.click();
-
-        downloadAnchorNode.remove();
-    }
-
-    // ==========================================
-    // INICIALIZAÇÃO
-    // ==========================================
-
-    carregarToken();
-    renderizar();
-    checarLinkDireto();
-
+const GITHUB_USER="Tecsat188";
+const GITHUB_REPO="gil-iptv";
+const GITHUB_FILE="lista.json";
+const GITHUB_LOG_FILE="logins_recentes.json";
+
+let dados=JSON.parse(localStorage.getItem("gil_dados")||'{"clientes":{}}');
+if(!dados.clientes)dados.clientes={};
+
+let conexoesTemporarias=[];
+let html5QrcodeScanner=null;
+let shaArquivo=null;
+let editandoId=null;
+let salvando=false;
+
+function normalizarApp(app){
+return app==="gil-play"?"gil-play":"gil-iptv";
+}
+
+function nomeApp(app){
+return normalizarApp(app)==="gil-play"?"GIL PLAY":"GIL IPTV";
+}
+
+function classeApp(app){
+return normalizarApp(app)==="gil-play"?"tag-play":"tag-iptv";
+}
+
+function escaparHTML(valor){
+return String(valor==null?"":valor)
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
+}
+
+function gerarIdConexao(){
+return "conexao_"+Date.now()+"_"+Math.floor(Math.random()*10000);
+}
+
+function salvarLocal(){
+localStorage.setItem("gil_dados",JSON.stringify(dados));
+}
+
+function carregarToken(){
+const token=localStorage.getItem("github_token");
+if(token){
+document.getElementById("config-box").style.display="none";
+document.getElementById("token").value="";
+}
+}
+
+function salvarToken(){
+const token=document.getElementById("token").value.trim();
+if(!token)return alert("Por favor, cole um token válido.");
+localStorage.setItem("github_token",token);
+document.getElementById("config-box").style.display="none";
+alert("Token salvo. Carregando os dados do GitHub...");
+carregarDadosGitHub();
+}
+
+function decodificarBase64(texto){
+const limpo=texto.replace(/\s/g,"");
+const binario=atob(limpo);
+const bytes=Uint8Array.from(binario,c=>c.charCodeAt(0));
+return new TextDecoder("utf-8").decode(bytes);
+}
+
+function codificarBase64(texto){
+const bytes=new TextEncoder().encode(texto);
+let binario="";
+bytes.forEach(b=>binario+=String.fromCharCode(b));
+return btoa(binario);
+}
+
+async function carregarDadosGitHub(){
+const token=localStorage.getItem("github_token");
+if(!token)return;
+
+const status=document.getElementById("status-msg");
+status.innerText="⏳ Carregando dados do GitHub...";
+status.style.color="#FFC527";
+
+const url=`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${GITHUB_FILE}`;
+
+try{
+const resposta=await fetch(url,{
+headers:{
+"Authorization":"Bearer "+token,
+"Accept":"application/vnd.github+json"
+},
+cache:"no-store"
+});
+
+if(!resposta.ok){
+const erro=await resposta.json();
+throw new Error(erro.message||"Não foi possível carregar lista.json");
+}
+
+const arquivo=await resposta.json();
+shaArquivo=arquivo.sha;
+
+const remoto=JSON.parse(decodificarBase64(arquivo.content||""));
+if(!remoto.clientes)remoto.clientes={};
+
+dados=remoto;
+salvarLocal();
+renderizar();
+
+status.innerText="✅ Dados carregados do GitHub.";
+status.style.color="#0B8431";
+
+setTimeout(()=>status.innerText="",3500);
+
+}catch(e){
+status.innerText="⚠️ Não foi possível carregar do GitHub: "+e.message;
+status.style.color="#E92B5D";
+console.log(e);
+}
+}
+
+function obterConexoes(cliente){
+if(Array.isArray(cliente.conexoes)&&cliente.conexoes.length){
+return cliente.conexoes.map((c,i)=>({
+id:c.id||("conexao_legada_"+i),
+nome:c.nome||("Conexão "+(i+1)),
+tipo:c.tipo==="m3u"?"m3u":"xtream",
+server:c.server||"",
+username:c.username||"",
+password:c.password||"",
+url:c.url||c.playlist_url||""
+}));
+}
+
+if(cliente.server||cliente.username||cliente.password){
+return [{
+id:"conexao_legada",
+nome:"Conexão atual",
+tipo:"xtream",
+server:cliente.server||"",
+username:cliente.username||"",
+password:cliente.password||"",
+url:""
+}];
+}
+
+return [];
+}
+
+function alterarCamposConexao(){
+const tipo=document.getElementById("tipo-conexao").value;
+document.getElementById("campos-xtream").style.display=tipo==="xtream"?"block":"none";
+document.getElementById("campos-m3u").style.display=tipo==="m3u"?"block":"none";
+}
+
+function limparCamposConexao(){
+document.getElementById("nome-conexao").value="";
+document.getElementById("server").value="";
+document.getElementById("user").value="";
+document.getElementById("pass").value="";
+document.getElementById("url-m3u").value="";
+document.getElementById("tipo-conexao").value="xtream";
+alterarCamposConexao();
+document.getElementById("btn-adicionar-conexao").innerText="＋ Adicionar conexão";
+delete document.getElementById("btn-adicionar-conexao").dataset.editIndex;
+}
+
+function adicionarConexao(){
+const tipo=document.getElementById("tipo-conexao").value;
+const nome=document.getElementById("nome-conexao").value.trim();
+const editIndex=document.getElementById("btn-adicionar-conexao").dataset.editIndex;
+
+if(!nome)return alert("Informe um nome para esta conexão.");
+
+let conexao={
+id:gerarIdConexao(),
+nome:nome,
+tipo:tipo
+};
+
+if(tipo==="xtream"){
+conexao.server=document.getElementById("server").value.trim();
+conexao.username=document.getElementById("user").value.trim();
+conexao.password=document.getElementById("pass").value.trim();
+
+if(!conexao.server||!conexao.username||!conexao.password){
+return alert("Preencha servidor, usuário e senha da conexão Xtream.");
+}
+}else{
+conexao.url=document.getElementById("url-m3u").value.trim();
+
+if(!conexao.url){
+return alert("Informe a URL da playlist M3U/M3U8.");
+}
+}
+
+if(editIndex!==undefined&&editIndex!==""){
+const indice=Number(editIndex);
+conexao.id=conexoesTemporarias[indice].id||conexao.id;
+conexoesTemporarias[indice]=conexao;
+}else{
+conexoesTemporarias.push(conexao);
+}
+
+limparCamposConexao();
+renderizarConexoesFormulario();
+}
+
+function renderizarConexoesFormulario(){
+const div=document.getElementById("lista-conexoes-form");
+div.innerHTML="";
+
+if(!conexoesTemporarias.length){
+div.innerHTML='<p class="pequeno">Nenhuma conexão adicionada ainda.</p>';
+return;
+}
+
+conexoesTemporarias.forEach((c,i)=>{
+const tipo=c.tipo==="m3u"?"M3U / M3U8":"XTREAM CODES";
+const detalhe=c.tipo==="m3u"?c.url:(c.server+" • "+c.username);
+
+div.innerHTML+=`
+<div class="conexao-card">
+<strong>${escaparHTML(c.nome)}</strong><br>
+<span class="app-tag ${c.tipo==="m3u"?"tag-m3u":"tag-xtream"}">${tipo}</span>
+<div class="pequeno">${escaparHTML(detalhe)}</div>
+<button class="btn-edit" onclick="editarConexao(${i})">Editar</button>
+<button class="btn-danger" onclick="removerConexaoFormulario(${i})">Remover</button>
+</div>`;
+});
+}
+
+function editarConexao(i){
+const c=conexoesTemporarias[i];
+document.getElementById("tipo-conexao").value=c.tipo;
+document.getElementById("nome-conexao").value=c.nome||"";
+document.getElementById("server").value=c.server||"";
+document.getElementById("user").value=c.username||"";
+document.getElementById("pass").value=c.password||"";
+document.getElementById("url-m3u").value=c.url||"";
+alterarCamposConexao();
+document.getElementById("btn-adicionar-conexao").dataset.editIndex=String(i);
+document.getElementById("btn-adicionar-conexao").innerText="Salvar alteração da conexão";
+window.scrollTo({top:document.getElementById("form-title").offsetTop,behavior:"smooth"});
+}
+
+function removerConexaoFormulario(i){
+if(!confirm("Remover esta conexão do cadastro?"))return;
+conexoesTemporarias.splice(i,1);
+renderizarConexoesFormulario();
+}
+
+function abrirScanner(){
+const reader=document.getElementById("reader");
+if(reader.style.display==="block"){
+fecharScanner();
+return;
+}
+
+reader.style.display="block";
+html5QrcodeScanner=new Html5Qrcode("reader");
+
+html5QrcodeScanner.start(
+{facingMode:"environment"},
+{fps:10,qrbox:{width:250,height:250}},
+(decodedText)=>processarQRCode(decodedText),
+()=>{}
+).catch(err=>{
+alert("Erro ao abrir câmera: "+err);
+fecharScanner();
+});
+}
+
+function processarQRCode(conteudo){
+let idLido=conteudo.trim();
+let appLido="gil-iptv";
+
+try{
+const url=new URL(conteudo);
+const idUrl=url.searchParams.get("id");
+const appUrl=url.searchParams.get("app");
+if(idUrl)idLido=idUrl;
+if(appUrl)appLido=normalizarApp(appUrl);
+}catch(e){}
+
+if(!idLido)return alert("Não foi possível identificar o ID do aparelho.");
+
+document.getElementById("id").value=idLido;
+document.getElementById("app").value=appLido;
+fecharScanner();
+
+alert("QR Code identificado!\n\nAplicativo: "+nomeApp(appLido)+"\nID: "+idLido);
+}
+
+function fecharScanner(){
+if(html5QrcodeScanner){
+html5QrcodeScanner.stop().then(()=>{
+html5QrcodeScanner.clear();
+document.getElementById("reader").style.display="none";
+html5QrcodeScanner=null;
+}).catch(()=>{
+document.getElementById("reader").style.display="none";
+html5QrcodeScanner=null;
+});
+}else{
+document.getElementById("reader").style.display="none";
+}
+}
+
+function checarLinkDireto(){
+const params=new URLSearchParams(window.location.search);
+const id=params.get("id");
+const app=params.get("app");
+
+if(id)document.getElementById("id").value=id;
+if(id||app)document.getElementById("app").value=normalizarApp(app);
+
+if(id||app){
+window.history.replaceState({},document.title,window.location.pathname);
+}
+}
+
+function renderizar(){
+const div=document.getElementById("listaClientes");
+div.innerHTML="";
+
+for(const [id,cliente] of Object.entries(dados.clientes)){
+const app=normalizarApp(cliente.app);
+const conexoes=obterConexoes(cliente);
+const status=cliente.bloqueado
+?'<span class="status-block">🔴 BLOQUEADO</span>'
+:'<span class="status-ok">🟢 LIBERADO</span>';
+
+const idCurto=id.substring(0,8)+"..."+id.substring(Math.max(0,id.length-4));
+const nome=cliente.nome?'<strong>'+escaparHTML(cliente.nome)+'</strong><br>':"";
+
+div.innerHTML+=`
+<div class="cliente-card" onclick="abrirMenu('${encodeURIComponent(id)}')">
+${nome}
+<span class="app-tag ${classeApp(app)}">${nomeApp(app)}</span><br>
+ID: ${escaparHTML(idCurto)}<br>
+Conexões cadastradas: <strong>${conexoes.length}</strong><br>
+Status: ${status}<br>
+<span class="pequeno">Toque para gerenciar o aparelho e suas conexões.</span>
+</div>`;
+}
+
+if(!Object.keys(dados.clientes).length){
+div.innerHTML='<p class="pequeno">Nenhum cliente cadastrado.</p>';
+}
+}
+
+function abrirMenu(idCodificado){
+const id=decodeURIComponent(idCodificado);
+const cliente=dados.clientes[id];
+if(!cliente)return;
+
+const nome=cliente.nome||id.substring(0,8)+"...";
+const conexoes=obterConexoes(cliente);
+
+let opcoes=`Gerenciar: ${nome}\n\n`;
+opcoes+=`Aplicativo: ${nomeApp(cliente.app)}\n`;
+opcoes+=`Conexões cadastradas: ${conexoes.length}\n\n`;
+opcoes+=`1 - ${cliente.bloqueado?"Desbloquear":"Bloquear"} aparelho\n`;
+opcoes+="2 - Editar aparelho e conexões\n";
+opcoes+="3 - Remover aparelho\n";
+opcoes+="4 - Alterar nome do aparelho\n\n";
+opcoes+="Digite o número da opção:";
+
+const escolha=prompt(opcoes);
+
+if(escolha==="1"){
+cliente.bloqueado=!cliente.bloqueado;
+publicarAutomatico("Status do aparelho atualizado!");
+}else if(escolha==="2"){
+editarCliente(id);
+}else if(escolha==="3"){
+if(confirm("Tem certeza que deseja remover o aparelho "+nome+" e todas as suas conexões?")){
+delete dados.clientes[id];
+publicarAutomatico("Aparelho removido!");
+}
+}else if(escolha==="4"){
+const novoNome=prompt("Digite o novo nome:",cliente.nome||"");
+if(novoNome!==null){
+cliente.nome=novoNome.trim();
+publicarAutomatico("Nome atualizado!");
+}
+}
+}
+
+function editarCliente(id){
+const cliente=dados.clientes[id];
+if(!cliente)return;
+
+editandoId=id;
+document.getElementById("id").readOnly=true;
+document.getElementById("id").value=id;
+document.getElementById("app").value=normalizarApp(cliente.app);
+document.getElementById("nome").value=cliente.nome||"";
+document.getElementById("bloqueado").checked=!!cliente.bloqueado;
+
+conexoesTemporarias=obterConexoes(cliente);
+renderizarConexoesFormulario();
+limparCamposConexao();
+
+document.getElementById("form-title").innerText="Editando: "+(cliente.nome||id);
+document.getElementById("btn-save-form").innerText="Salvar Alterações 🚀";
+document.getElementById("btn-cancel-edit").style.display="block";
+
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function limparFormulario(){
+editandoId=null;
+document.getElementById("id").readOnly=false;
+document.getElementById("app").value="gil-iptv";
+document.getElementById("nome").value="";
+document.getElementById("id").value="";
+document.getElementById("bloqueado").checked=false;
+
+conexoesTemporarias=[];
+renderizarConexoesFormulario();
+limparCamposConexao();
+
+document.getElementById("form-title").innerText="Adicionar Novo Cliente";
+document.getElementById("btn-save-form").innerText="Salvar e Publicar no GitHub 🚀";
+document.getElementById("btn-cancel-edit").style.display="none";
+}
+
+async function salvar(){
+const id=document.getElementById("id").value.trim();
+if(!id)return alert("Leia o QR Code ou informe o ID!");
+
+if(!conexoesTemporarias.length){
+return alert("Adicione pelo menos uma conexão antes de salvar.");
+}
+
+const app=normalizarApp(document.getElementById("app").value);
+const nome=document.getElementById("nome").value.trim();
+const bloqueado=document.getElementById("bloqueado").checked;
+
+const conexoes=conexoesTemporarias.map(c=>({...c}));
+
+// Mantém os campos antigos para compatibilidade.
+// Se existir Xtream, a primeira conexão Xtream ocupa os campos legados.
+const primeiraXtream=conexoes.find(c=>c.tipo==="xtream");
+
+const cliente={
+app:app,
+nome:nome,
+bloqueado:bloqueado,
+conexoes:conexoes,
+server:primeiraXtream?primeiraXtream.server:"",
+username:primeiraXtream?primeiraXtream.username:"",
+password:primeiraXtream?primeiraXtream.password:""
+};
+
+dados.clientes[id]=cliente;
+salvarLocal();
+renderizar();
+
+limparFormulario();
+
+await publicarAutomatico("Aparelho e conexões publicados no GitHub!");
+}
+
+async function publicarAutomatico(msgSucesso){
+if(salvando)return;
+salvando=true;
+
+salvarLocal();
+renderizar();
+
+const token=localStorage.getItem("github_token");
+const status=document.getElementById("status-msg");
+
+if(!token){
+salvando=false;
+document.getElementById("config-box").style.display="block";
+status.innerText="❌ Token não configurado!";
+status.style.color="#E92B5D";
+alert("Configure o Token do GitHub primeiro!");
+return;
+}
+
+status.innerText="⏳ Publicando no GitHub...";
+status.style.color="#FFC527";
+
+const url=`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${GITHUB_FILE}`;
+
+try{
+// Busca o SHA mais recente para evitar erro de atualização.
+const getResponse=await fetch(url,{
+headers:{
+"Authorization":"Bearer "+token,
+"Accept":"application/vnd.github+json"
+},
+cache:"no-store"
+});
+
+if(!getResponse.ok){
+const erro=await getResponse.json();
+throw new Error(erro.message||"Erro ao consultar arquivo no GitHub.");
+}
+
+const arquivo=await getResponse.json();
+shaArquivo=arquivo.sha;
+
+const corpo={
+message:"Atualizar conexões pelo Painel GIL IPTV / GIL PLAY",
+content:codificarBase64(JSON.stringify(dados,null,2)),
+sha:shaArquivo
+};
+
+const putResponse=await fetch(url,{
+method:"PUT",
+headers:{
+"Authorization":"Bearer "+token,
+"Accept":"application/vnd.github+json",
+"Content-Type":"application/json"
+},
+body:JSON.stringify(corpo)
+});
+
+const resultado=await putResponse.json();
+
+if(!putResponse.ok){
+throw new Error(resultado.message||"Erro ao publicar no GitHub.");
+}
+
+shaArquivo=resultado.content?resultado.content.sha:null;
+status.innerText="✅ "+msgSucesso;
+status.style.color="#0B8431";
+
+setTimeout(()=>status.innerText="",4500);
+
+}catch(e){
+status.innerText="❌ Falha ao publicar: "+e.message;
+status.style.color="#E92B5D";
+console.log(e);
+alert("Não foi possível publicar no GitHub.\n\n"+e.message+"\n\nOs dados permanecem salvos no armazenamento local do navegador. Confira a conexão e tente novamente.");
+}finally{
+salvando=false;
+}
+}
+
+async function verLoginsRecentes(){
+const token=localStorage.getItem("github_token");
+if(!token)return alert("Configure o token primeiro!");
+
+const url=`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${GITHUB_LOG_FILE}`;
+
+try{
+const response=await fetch(url,{
+headers:{
+"Authorization":"Bearer "+token,
+"Accept":"application/vnd.github+json"
+},
+cache:"no-store"
+});
+
+const modal=document.getElementById("modal-logins");
+const lista=document.getElementById("lista-logins");
+
+if(!response.ok){
+lista.innerHTML="<p>Nenhum login recente registrado ainda.</p>";
+modal.style.display="flex";
+return;
+}
+
+const arquivo=await response.json();
+const logins=JSON.parse(decodificarBase64(arquivo.content||""));
+lista.innerHTML="";
+
+const entries=Object.entries(logins).reverse();
+
+if(!entries.length){
+lista.innerHTML="<p>Nenhum login registrado ainda.</p>";
+}else{
+for(const [id,info] of entries){
+const cliente=dados.clientes[id];
+const app=normalizarApp(info.app||(cliente?cliente.app:"gil-iptv"));
+
+lista.innerHTML+=`
+<div class="cliente-card">
+<strong>ID: ${escaparHTML(id)}</strong><br>
+<span class="app-tag ${classeApp(app)}">${nomeApp(app)}</span><br>
+Servidor: ${escaparHTML(info.server||"")}<br>
+Usuário: ${escaparHTML(info.username||"")}<br>
+<span class="status-ok">Data: ${escaparHTML(info.data||"")}</span><br>
+<button class="btn-warning" onclick="carregarLoginParaCadastro('${encodeURIComponent(id)}','${encodeURIComponent(info.server||"")}','${encodeURIComponent(info.username||"")}','${encodeURIComponent(info.password||"")}','${app}')">Cadastrar/Atualizar este aparelho</button>
+</div>`;
+}
+}
+
+modal.style.display="flex";
+}catch(e){
+alert("Erro ao ler logins: "+e.message);
+}
+}
+
+function carregarLoginParaCadastro(id,server,user,pass,app){
+id=decodeURIComponent(id);
+server=decodeURIComponent(server);
+user=decodeURIComponent(user);
+pass=decodeURIComponent(pass);
+
+limparFormulario();
+
+document.getElementById("id").readOnly=true;
+document.getElementById("id").value=id;
+document.getElementById("app").value=normalizarApp(app);
+
+document.getElementById("tipo-conexao").value="xtream";
+document.getElementById("nome-conexao").value="Conexão do login recente";
+document.getElementById("server").value=server;
+document.getElementById("user").value=user;
+document.getElementById("pass").value=pass;
+
+alterarCamposConexao();
+
+document.getElementById("form-title").innerText="Cadastrar login do aparelho";
+document.getElementById("btn-cancel-edit").style.display="block";
+document.getElementById("modal-logins").style.display="none";
+
+adicionarConexao();
+
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function fecharModalLogins(){
+document.getElementById("modal-logins").style.display="none";
+}
+
+function baixarJSON(){
+const texto=JSON.stringify(dados,null,2);
+const blob=new Blob([texto],{type:"application/json;charset=utf-8"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="lista.json";
+document.body.appendChild(a);
+a.click();
+a.remove();
+URL.revokeObjectURL(url);
+}
+
+carregarToken();
+renderizar();
+renderizarConexoesFormulario();
+alterarCamposConexao();
+checarLinkDireto();
+
+if(localStorage.getItem("github_token")){
+carregarDadosGitHub();
+}
 </script>
-
 </body>
 </html>
