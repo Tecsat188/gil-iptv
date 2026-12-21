@@ -88,9 +88,13 @@
           "id": "conexao_1797889824961_3694",
           "nome": "M3u",
           "tipo": "m3u",
+          "server": "",
+          "username": "",
+          "password": "",
           "url": "http://veltempest.com/get.php?username=185288837&password=m298g7282r&type=m3u_plus&output=hls"
         }
       ],
+      "principal": "conexao_1797889824961_3694",
       "server": "http://veltempest.com",
       "username": "217529977",
       "password": "N308H4627Q"
