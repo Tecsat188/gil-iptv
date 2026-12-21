@@ -73,7 +73,24 @@
     "eJZaaBuvTzKxDAlZ5srj3C": {
       "app": "gil-play",
       "nome": "Gil celular2",
-      "bloqueado": true,
+      "bloqueado": false,
+      "conexoes": [
+        {
+          "id": "conexao_legada",
+          "nome": "Conexão atual",
+          "tipo": "xtream",
+          "server": "http://veltempest.com",
+          "username": "217529977",
+          "password": "N308H4627Q",
+          "url": ""
+        },
+        {
+          "id": "conexao_1797889824961_3694",
+          "nome": "M3u",
+          "tipo": "m3u",
+          "url": "http://veltempest.com/get.php?username=185288837&password=m298g7282r&type=m3u_plus&output=hls"
+        }
+      ],
       "server": "http://veltempest.com",
       "username": "217529977",
       "password": "N308H4627Q"
