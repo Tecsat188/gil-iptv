@@ -73,7 +73,7 @@
     "eJZaaBuvTzKxDAlZ5srj3C": {
       "app": "gil-play",
       "nome": "Gil celular2",
-      "bloqueado": false,
+      "bloqueado": true,
       "server": "http://veltempest.com",
       "username": "217529977",
       "password": "N308H4627Q"
