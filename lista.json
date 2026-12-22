@@ -133,6 +133,25 @@
       "server": "http://11tudookb.com",
       "username": "54132087",
       "password": "X627V1855D"
+    },
+    "dYmc526hTOqODSBE5s2YU1": {
+      "app": "gil-play",
+      "nome": "Giocelular",
+      "bloqueado": false,
+      "conexoes": [
+        {
+          "id": "conexao_1797960202739_2227",
+          "nome": "Xtean",
+          "tipo": "xtream",
+          "server": "http://11tudookb.com",
+          "username": "54132087",
+          "password": "X627V1855D"
+        }
+      ],
+      "principal": "conexao_1797960202739_2227",
+      "server": "http://11tudookb.com",
+      "username": "54132087",
+      "password": "X627V1855D"
     }
   }
 }
