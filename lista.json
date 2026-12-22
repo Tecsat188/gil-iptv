@@ -118,7 +118,7 @@
     "dYmc526hTOqODSBE5s2YU1": {
       "app": "gil-play",
       "nome": "Giocelular",
-      "bloqueado": false,
+      "bloqueado": true,
       "conexoes": [
         {
           "id": "conexao_1797960202739_2227",
