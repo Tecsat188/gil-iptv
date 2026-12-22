@@ -114,6 +114,23 @@
       "server": "http://veltempest.com",
       "username": "279706037",
       "password": "b144T5381M"
+    },
+    "ezuttAaoQ5iE1ucnmSvSkp": {
+      "app": "gil-play",
+      "nome": "",
+      "bloqueado": false,
+      "conexoes": [
+        {
+          "id": "conexao_1797939747527_2462",
+          "nome": "Celular gil lay",
+          "tipo": "m3u",
+          "url": "http://veltempest.com/get.php?username=185288837&password=m298g7282r&type=m3u_plus&output=hls"
+        }
+      ],
+      "principal": "conexao_1797939747527_2462",
+      "server": "",
+      "username": "",
+      "password": ""
     }
   }
 }
