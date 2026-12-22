@@ -118,7 +118,7 @@
     "ezuttAaoQ5iE1ucnmSvSkp": {
       "app": "gil-play",
       "nome": "Gil celular",
-      "bloqueado": true,
+      "bloqueado": false,
       "conexoes": [
         {
           "id": "conexao_1797957647508_4840",
