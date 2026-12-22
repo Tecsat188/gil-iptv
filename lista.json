@@ -115,25 +115,6 @@
       "username": "279706037",
       "password": "b144T5381M"
     },
-    "ezuttAaoQ5iE1ucnmSvSkp": {
-      "app": "gil-play",
-      "nome": "Gil celular",
-      "bloqueado": false,
-      "conexoes": [
-        {
-          "id": "conexao_1797957647508_4840",
-          "nome": "Gil1",
-          "tipo": "xtream",
-          "server": "http://11tudookb.com",
-          "username": "54132087",
-          "password": "X627V1855D"
-        }
-      ],
-      "principal": "conexao_1797957647508_4840",
-      "server": "http://11tudookb.com",
-      "username": "54132087",
-      "password": "X627V1855D"
-    },
     "dYmc526hTOqODSBE5s2YU1": {
       "app": "gil-play",
       "nome": "Giocelular",
