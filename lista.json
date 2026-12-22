@@ -117,17 +117,17 @@
     },
     "ezuttAaoQ5iE1ucnmSvSkp": {
       "app": "gil-play",
-      "nome": "",
+      "nome": "Gil celular",
       "bloqueado": false,
       "conexoes": [
         {
-          "id": "conexao_1797939747527_2462",
-          "nome": "Celular gil lay",
+          "id": "conexao_1797957647508_4840",
+          "nome": "Gil1",
           "tipo": "m3u",
-          "url": "http://veltempest.com/get.php?username=185288837&password=m298g7282r&type=m3u_plus&output=hls"
+          "url": "http://11tudookb.com/get.php?username=54132087&password=X627V1855D&type=m3u_plus&output=hls"
         }
       ],
-      "principal": "conexao_1797939747527_2462",
+      "principal": "conexao_1797957647508_4840",
       "server": "",
       "username": "",
       "password": ""
