@@ -123,14 +123,16 @@
         {
           "id": "conexao_1797957647508_4840",
           "nome": "Gil1",
-          "tipo": "m3u",
-          "url": "http://11tudookb.com/get.php?username=54132087&password=X627V1855D&type=m3u_plus&output=hls"
+          "tipo": "xtream",
+          "server": "http://11tudookb.com",
+          "username": "54132087",
+          "password": "X627V1855D"
         }
       ],
       "principal": "conexao_1797957647508_4840",
-      "server": "",
-      "username": "",
-      "password": ""
+      "server": "http://11tudookb.com",
+      "username": "54132087",
+      "password": "X627V1855D"
     }
   }
 }
