@@ -164,25 +164,6 @@
       "server": "http://veltempest.com",
       "username": "789616080",
       "password": "w802p7454K"
-    },
-    "ew2UKca1R4SaO_fpDYOAhX": {
-      "app": "gil-iptv",
-      "nome": "",
-      "bloqueado": false,
-      "conexoes": [
-        {
-          "id": "conexao_1798237875880_4712",
-          "nome": "Tv1",
-          "tipo": "xtream",
-          "server": "http://zxcvbnmnbvcx.top",
-          "username": "998106073HD",
-          "password": "98106073ZFF"
-        }
-      ],
-      "principal": "conexao_1798237875880_4712",
-      "server": "http://zxcvbnmnbvcx.top",
-      "username": "998106073HD",
-      "password": "98106073ZFF"
     }
   }
 }
