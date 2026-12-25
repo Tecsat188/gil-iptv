@@ -133,6 +133,25 @@
       "server": "http://11tudookb.com",
       "username": "54132087",
       "password": "X627V1855D"
+    },
+    "dqVmmOE7Ti-Mcde1omUBc0": {
+      "app": "gil-play",
+      "nome": "Mãe",
+      "bloqueado": false,
+      "conexoes": [
+        {
+          "id": "conexao_1798209140045_5239",
+          "nome": "Tv",
+          "tipo": "xtream",
+          "server": "http://veltempest.com",
+          "username": "789616080",
+          "password": "w802p7454K"
+        }
+      ],
+      "principal": "conexao_1798209140045_5239",
+      "server": "http://veltempest.com",
+      "username": "789616080",
+      "password": "w802p7454K"
     }
   }
 }
