@@ -1,8 +1,21 @@
 {
   "clientes": {
     "eU84csbuS1a4gW5e_wD_dZ": {
+      "app": "gil-iptv",
       "nome": "Porteiro celular",
-      "bloqueado": true,
+      "bloqueado": false,
+      "conexoes": [
+        {
+          "id": "conexao_legada",
+          "nome": "Conexão atual",
+          "tipo": "xtream",
+          "server": "http://smalloutlett.com",
+          "username": "253580568",
+          "password": "X294H6832e",
+          "url": ""
+        }
+      ],
+      "principal": "conexao_legada",
       "server": "http://smalloutlett.com",
       "username": "253580568",
       "password": "X294H6832e"
