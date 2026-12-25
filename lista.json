@@ -149,6 +149,25 @@
       "server": "http://veltempest.com",
       "username": "789616080",
       "password": "w802p7454K"
+    },
+    "e7z3gYnLTO-XWJIk7l3m50": {
+      "app": "gil-iptv",
+      "nome": "Gilce1",
+      "bloqueado": false,
+      "conexoes": [
+        {
+          "id": "conexao_1798241893834_8292",
+          "nome": "Celular",
+          "tipo": "xtream",
+          "server": "http://xeggvida.com:80",
+          "username": "fatimabelm",
+          "password": "lowell20202BBB"
+        }
+      ],
+      "principal": "conexao_1798241893834_8292",
+      "server": "http://xeggvida.com:80",
+      "username": "fatimabelm",
+      "password": "lowell20202BBB"
     }
   }
 }
