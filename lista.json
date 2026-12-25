@@ -2,23 +2,22 @@
   "clientes": {
     "eU84csbuS1a4gW5e_wD_dZ": {
       "app": "gil-iptv",
-      "nome": "Porteiro celular",
+      "nome": "Porteirocelular",
       "bloqueado": false,
       "conexoes": [
         {
-          "id": "conexao_legada",
-          "nome": "Conexão atual",
+          "id": "conexao_1798240785378_3983",
+          "nome": "Celular",
           "tipo": "xtream",
-          "server": "http://smalloutlett.com",
-          "username": "253580568",
-          "password": "X294H6832e",
-          "url": ""
+          "server": "http://xeggvida.com",
+          "username": "fatimabelm",
+          "password": "lowell20202BBB"
         }
       ],
-      "principal": "conexao_legada",
-      "server": "http://smalloutlett.com",
-      "username": "253580568",
-      "password": "X294H6832e"
+      "principal": "conexao_1798240785378_3983",
+      "server": "http://xeggvida.com",
+      "username": "fatimabelm",
+      "password": "lowell20202BBB"
     },
     "cfBuRpOBR6SKswCtae_wLV": {
       "nome": "Amor",
