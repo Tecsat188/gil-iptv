@@ -172,7 +172,7 @@
     "e7z3gYnLTO-XWJIk7l3m50": {
       "app": "gil-iptv",
       "nome": "",
-      "bloqueado": false,
+      "bloqueado": true,
       "conexoes": [
         {
           "id": "conexao_1798305494520_5690",
