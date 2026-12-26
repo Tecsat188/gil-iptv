@@ -168,6 +168,25 @@
       "server": "http://xeggvida.com:80",
       "username": "fatimabelm",
       "password": "lowell20202BBB"
+    },
+    "e6080Z18RCODBrp4C4Q9V8": {
+      "app": "gil-iptv",
+      "nome": "Porteiro celular",
+      "bloqueado": false,
+      "conexoes": [
+        {
+          "id": "conexao_1798243360270_8059",
+          "nome": "Celular",
+          "tipo": "xtream",
+          "server": "http://xeggvida.com:80",
+          "username": "fatimabelm",
+          "password": "lowell20202BBB"
+        }
+      ],
+      "principal": "conexao_1798243360270_8059",
+      "server": "http://xeggvida.com:80",
+      "username": "fatimabelm",
+      "password": "lowell20202BBB"
     }
   }
 }
