@@ -172,7 +172,7 @@
     "e7z3gYnLTO-XWJIk7l3m50": {
       "app": "gil-iptv",
       "nome": "",
-      "bloqueado": false,
+      "bloqueado": true,
       "conexoes": [
         {
           "id": "conexao_1798305494520_5690",
@@ -180,7 +180,8 @@
           "tipo": "xtream",
           "server": "http://11tudookb.com",
           "username": "407618661",
-          "password": "u689t1388e"
+          "password": "u689t1388e",
+          "url": ""
         }
       ],
       "principal": "conexao_1798305494520_5690",
