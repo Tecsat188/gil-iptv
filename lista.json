@@ -188,6 +188,25 @@
       "server": "http://11tudookb.com",
       "username": "407618661",
       "password": "u689t1388e"
+    },
+    "ea3freYaSxe0-Q-TyZ-Vlx": {
+      "app": "gil-iptv",
+      "nome": "Luiz de dadu",
+      "bloqueado": false,
+      "conexoes": [
+        {
+          "id": "conexao_1798379274190_8355",
+          "nome": "Tv box",
+          "tipo": "xtream",
+          "server": "http://11tudookb.com",
+          "username": "629120954147",
+          "password": "w807k4653T"
+        }
+      ],
+      "principal": "conexao_1798379274190_8355",
+      "server": "http://11tudookb.com",
+      "username": "629120954147",
+      "password": "w807k4653T"
     }
   }
 }
