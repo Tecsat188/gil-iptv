@@ -207,6 +207,25 @@
       "server": "http://11tudookb.com",
       "username": "629120954147",
       "password": "w807k4653T"
+    },
+    "GIL-MYBXUTY7-0DX5RER6": {
+      "app": "gil-play",
+      "nome": "Tv",
+      "bloqueado": false,
+      "conexoes": [
+        {
+          "id": "conexao_1798745391654_9444",
+          "nome": "Tvgil",
+          "tipo": "xtream",
+          "server": "http://veltempest.com",
+          "username": "597228266",
+          "password": "P200D1402h"
+        }
+      ],
+      "principal": "conexao_1798745391654_9444",
+      "server": "http://veltempest.com",
+      "username": "597228266",
+      "password": "P200D1402h"
     }
   }
 }
